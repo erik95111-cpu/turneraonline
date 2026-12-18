@@ -28,7 +28,13 @@ const reservar = (id?: string) => (id ? `/reservar?servicio=${id}` : "/reservar"
 const contar = (n: number) => `${n} ${n === 1 ? "tratamiento" : "tratamientos"}`;
 const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-export default async function Portada() {
+/** Borrador: variantes de la portada para comparar (?portada=1…5) */
+const NOMBRES: Record<string, [string, string]> = { "1": ["Healthy", "Skin"], "3": ["M", "C"] };
+
+export default async function Portada({ searchParams }: { searchParams: Promise<{ portada?: string }> }) {
+  const { portada = "" } = await searchParams;
+  const variante = /^[1-5]$/.test(portada) ? portada : undefined;
+  const [mitadA, mitadB] = (variante && NOMBRES[variante]) || ["HEALTHY", "SKIN"];
   const [cfg, servicios, franjas] = await Promise.all([
     getConfig(),
     prisma.servicio.findMany({ where: { activo: true }, orderBy: [{ orden: "asc" }, { nombre: "asc" }], include: conIncluye }),
@@ -83,7 +89,7 @@ export default async function Portada() {
   const anio = new Date().getFullYear();
 
   return (
-    <div className="tona" data-zap-numero={zap}>
+    <div className="tona" data-zap-numero={zap} data-portada={variante}>
       <script dangerouslySetInnerHTML={{ __html: SCRIPT_INICIO }} />
       <a className="pular" href="#manifesto">Saltar al contenido</a>
 
@@ -125,8 +131,8 @@ export default async function Portada() {
         <section className="hero" id="inicio" data-cena>
           <div className="hero__painel">
             <div className="hero__nome" aria-hidden="true">
-              <span className="hero__metade hero__metade--a"><span className="hero__letras">HEALTHY</span></span>
-              <span className="hero__metade hero__metade--b"><span className="hero__letras">SKIN</span></span>
+              <span className="hero__metade hero__metade--a"><span className="hero__letras">{mitadA}</span></span>
+              <span className="hero__metade hero__metade--b"><span className="hero__letras">{mitadB}</span></span>
             </div>
             <img
               className="hero__foto"
