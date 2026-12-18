@@ -100,7 +100,7 @@ html.tona-pag:not(.assentou) *, html.tona-pag:not(.assentou) *::before, html.ton
 
 /* ---------- quién te atiende: una sola profesional, ficha ancha ---------- */
 .equipe__solo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(48 * var(--su)); align-items: center; }
-.equipe__solo .equipe__card { aspect-ratio: 4 / 5; }
+.equipe__solo .equipe__card { aspect-ratio: 4 / 5; --pe: 106; } /* sin texto encima: la niebla se va entera */
 .equipe__texto { display: grid; gap: 18px; justify-items: start; }
 .equipe__nome { font-family: var(--serif); font-weight: 500; font-size: calc(52 * var(--su)); line-height: 1; }
 .equipe__papel { font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oro); }
@@ -109,7 +109,7 @@ html.tona-pag:not(.assentou) *, html.tona-pag:not(.assentou) *::before, html.ton
 .equipe__video { margin-top: calc(56 * var(--su)); }
 @media (max-width: 899px) {
   .equipe__solo { grid-template-columns: 1fr; gap: 24px; }
-  .equipe__solo .equipe__card { flex: none; width: 100%; aspect-ratio: 4 / 4.6; }
+  .equipe__solo .equipe__card { flex: none; width: 100%; aspect-ratio: 4 / 4.6; --pe: 106; }
   .equipe__nome { font-size: 38px; }
 }
 
