@@ -90,6 +90,18 @@ html.tona-pag:not(.assentou) *, html.tona-pag:not(.assentou) *::before, html.ton
   .agendar__metade { transform: none; }
 }
 
+/* ---------- portada: "Healthy Skin" en la cursiva de sus posteos, en dorado ---------- */
+.hero .hero__nome { font-family: var(--marca); font-weight: 400; letter-spacing: 0; color: var(--oro); }
+.hero .hero__metade--a { margin-right: 0.22em; }
+@media (min-width: 900px) {
+  .hero { --corpo-nome: calc(250 * var(--u)); --nome-pe: calc(var(--foto-h) * 0.9 - 70 * var(--u)); }
+}
+/* celular: en cursiva entra en una sola línea */
+@media (max-width: 899px) {
+  .hero { --corpo-nome: calc(76 * var(--u)); --nome-alt: calc(var(--corpo-nome) * 0.95); }
+  .hero .hero__nome { flex-direction: row; align-items: flex-end; }
+}
+
 /* ---------- tarjeta de la gift card (en el lugar de la calificación del bento) ---------- */
 .nota { justify-content: space-between; gap: 14px; }
 .nota__etiqueta { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
