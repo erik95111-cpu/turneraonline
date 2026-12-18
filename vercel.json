@@ -1,3 +1,4 @@
 {
-  "crons": [{ "path": "/api/cron/recordatorios", "schedule": "0 13 * * *" }]
+  "crons": [{ "path": "/api/cron/recordatorios", "schedule": "0 13 * * *" }],
+  "git": { "deploymentEnabled": { "claude/rediseno-tona": false } }
 }

@@ -1,0 +1,17 @@
+/* Hoja de la portada (estilo Tona, con la paleta y las letras de MC Healthy Skin). Se carga solo en la portada: el
+   resto del sitio y el panel siguen con sus propias hojas. Las fuentes llegan por next/font (variables en el <html>
+   y en el envoltorio de la portada). */
+@import './gerado.css';
+@import './tokens.css';
+@import './base.css';
+@import './topo.css';
+@import './hero.css';
+@import './manifesto.css';
+@import './bento.css';
+@import './tratamentos.css';
+@import './madura.css';
+@import './clinica.css';
+@import './equipe.css';
+@import './duvidas.css';
+@import './agendar.css';
+@import './mc.css';

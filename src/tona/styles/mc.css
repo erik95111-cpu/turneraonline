@@ -1,0 +1,124 @@
+/* MC Healthy Skin sobre la plantilla: lo que cambia respecto de Tona, en un solo lugar.
+   - Las letras: títulos en serif (Cormorant), el remate de cada título y las palabras sobre foto en la cursiva de
+     pincel de su Instagram (Yellowtail), el nombre gigante y los números en mayúsculas romanas como el logo (Cinzel).
+   - El nombre: "Healthy Skin" son dos palabras de largo muy distinto, así que no se parte en dos mitades alrededor
+     de la cabeza: va entero, de punta a punta, por encima de ella (la cabeza tapa el pie de las letras del medio),
+     como el diseño del celular de la plantilla, en todas las pantallas. */
+
+/* la portada manda sobre los estilos generales del sitio (modo claro/oscuro del resto de las páginas) */
+html.tona-pag { color-scheme: light; scroll-behavior: auto; }
+html.tona-pag body { background: var(--fundo); color: var(--tinta); font-family: var(--sans); }
+html.tona-pag:not(.assentou) *, html.tona-pag:not(.assentou) *::before, html.tona-pag:not(.assentou) *::after { transition: none !important; }
+
+/* ---------- letras ---------- */
+/* las variables de Cinzel y Yellowtail viven en el envoltorio de la portada (no en el <html>): los roles que las usan
+   se resuelven de nuevo acá adentro */
+.tona {
+  --marca: var(--font-yellowtail), 'Brush Script MT', cursive;
+  --nome-letra: var(--font-cinzel), 'Trajan Pro', Georgia, serif;
+}
+.titulo, .agendar__titulo, .madura__titulo, .manifesto__frase {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+.titulo { font-size: calc(66 * var(--su)); line-height: 1.02; }
+.agendar__titulo { font-size: calc(84 * var(--su)); letter-spacing: -0.02em; }
+.madura__titulo { font-size: calc(52 * var(--su)); line-height: 1.04; }
+.manifesto__frase { font-size: calc(60 * var(--su)); line-height: 1.12; }
+.titulo .marca-letra, .agendar__titulo .marca-letra, .manifesto__marca {
+  font-size: 1.04em;
+  letter-spacing: 0;
+  color: var(--oro);
+}
+.marca-letra { font-family: var(--marca); }
+/* los números y el nombre: mayúsculas romanas, como el logo */
+.madura__num, .nota__num { font-family: var(--nome-letra); font-weight: 600; letter-spacing: 0.02em; }
+.cartao__nome, .hero__card-nome, .trat__nome, .duvida__p { letter-spacing: -0.01em; }
+.cartao__nome { font-family: var(--serif); font-weight: 600; font-size: calc(28 * var(--su)); line-height: 1.08; }
+@media (max-width: 899px) {
+  .titulo { font-size: 42px; line-height: 1.04; }
+  .agendar__titulo { font-size: 48px; }
+  .madura__titulo { font-size: 34px; }
+  .manifesto__frase { font-size: 34px; }
+  .cartao__nome { font-size: 24px; }
+}
+
+/* ---------- barra superior: el logo y el nombre ---------- */
+.topo__marca { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; font-family: var(--nome-letra); font-weight: 600; font-size: 17px; letter-spacing: 0.12em; white-space: nowrap; }
+.topo__marca img { width: 40px; height: 40px; border-radius: 50%; }
+:where(html:not(.is-scrolling):not(.toque)) .topo__marca:hover { transform: scale(1.03); }
+@media (max-width: 899px) { .topo__marca span { display: none; } .topo__marca img { width: 40px; height: 40px; } }
+
+/* ---------- el nombre entero, en el hero y en el cierre ---------- */
+.hero__nome, .agendar__nome { font-family: var(--nome-letra); font-weight: 600; letter-spacing: 0.015em; }
+.hero__nome {
+  left: 0;
+  width: 100%;
+  margin-left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: var(--nome-pe);
+}
+.hero__metade, .agendar__metade { position: static; margin: 0; letter-spacing: inherit; }
+.hero__metade--a, .agendar__metade--a { margin-right: 0.3em; }
+@media (min-width: 900px) {
+  .hero {
+    --foto-h: calc(700 * var(--u));
+    --foto-desce: calc(20 * var(--u));
+    --corpo-nome: calc(160 * var(--u) * var(--marca-ajuste));
+    --nome-pe: calc(var(--foto-h) * 0.9 - 40 * var(--u)); /* la línea de base: un poco por debajo de lo alto del cabello */
+  }
+  /* el título baja a la columna de la izquierda, debajo del nombre */
+  .hero__h1 { top: calc(100% - var(--nome-pe) + 34 * var(--u)); }
+}
+
+.agendar__nome { display: flex; justify-content: center; align-items: flex-end; padding-bottom: calc(var(--alto) - 34 * var(--u) - var(--corpo-nome) * 0.1); }
+.agendar__metade { transform: translate3d(calc(var(--desliza, 0) * 1px), 0, 0); }
+@media (min-width: 900px) {
+  .agendar { --corpo-nome: calc(160 * var(--u) * var(--marca-ajuste)); }
+}
+/* celular: "HEALTHY" arriba y "SKIN" abajo, centrados (en una línea las letras quedarían chicas) */
+@media (max-width: 899px) {
+  .hero { --corpo-nome: calc(68 * var(--u) * var(--marca-ajuste)); --nome-alt: calc(var(--corpo-nome) * 1.66); }
+  .agendar { --corpo-nome: calc(68 * var(--u) * var(--marca-ajuste)); padding-top: 112px; }
+  .hero__nome, .agendar__nome { flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.12em; }
+  .hero__metade--a, .agendar__metade--a { margin-right: 0; }
+  .hero__h1 { bottom: calc(var(--nome-pe) + var(--nome-alt) + 18px + var(--p-alt)); }
+  .hero__p { bottom: calc(var(--nome-pe) + var(--nome-alt) + 16px); }
+  .agendar__metade { transform: none; }
+}
+
+/* ---------- tarjeta de la gift card (en el lugar de la calificación del bento) ---------- */
+.nota { justify-content: space-between; gap: 14px; }
+.nota__etiqueta { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
+.nota__titulo { font-family: var(--marca); font-size: calc(52 * var(--su)); line-height: 1; }
+.nota__texto { font-size: 15px; line-height: 1.45; opacity: 0.92; }
+.nota .botao { align-self: flex-start; }
+@media (max-width: 899px) { .nota__titulo { font-size: 44px; } }
+
+/* ---------- quién te atiende: una sola profesional, ficha ancha ---------- */
+.equipe__solo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(48 * var(--su)); align-items: center; }
+.equipe__solo .equipe__card { aspect-ratio: 4 / 5; }
+.equipe__texto { display: grid; gap: 18px; justify-items: start; }
+.equipe__nome { font-family: var(--serif); font-weight: 500; font-size: calc(52 * var(--su)); line-height: 1; }
+.equipe__papel { font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oro); }
+.equipe__sobre { white-space: pre-line; }
+.equipe__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 8px; }
+.equipe__video { margin-top: calc(56 * var(--su)); }
+@media (max-width: 899px) {
+  .equipe__solo { grid-template-columns: 1fr; gap: 24px; }
+  .equipe__solo .equipe__card { flex: none; width: 100%; aspect-ratio: 4 / 4.6; }
+  .equipe__nome { font-size: 38px; }
+}
+
+/* ---------- tratamientos: cuatro áreas cuando hay combos ---------- */
+/* los nombres de sus tratamientos son largos: pasan a dos líneas en vez de cortarse */
+.trat__nome { white-space: normal; overflow: visible; line-height: 1.25; }
+.trat__linha { align-items: center; }
+.trat__cards[data-n='4'] .trat__card.is-ativo { flex-grow: 1.8; }
+.trat__combo { display: block; font-size: 13px; color: rgb(var(--tinta-rgb) / 0.58); margin-top: 2px; white-space: normal; }
+
+/* ---------- dudas: el texto de las respuestas largas ---------- */
+.duvida__r p + p { margin-top: -8px; }

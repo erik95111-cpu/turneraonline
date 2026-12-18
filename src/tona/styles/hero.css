@@ -1,0 +1,223 @@
+/* Hero: un panel claro de esquinas redondeadas, el nombre gigante partido en dos mitades iguales ("To" · "na") y la
+   modelo en el medio, delante de las letras. Medidas en --u (un cuadro de 1440 × 900): la figura y el nombre se
+   anclan al pie y al centro del panel; los textos, en las esquinas. */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  padding: 12px;
+  --foto-h: calc(764 * var(--u));
+  --foto-w: calc(var(--foto-h) * var(--hero-foto-w) / var(--hero-foto-h));
+  --foto-desce: calc(34 * var(--u)); /* cuánto pasa la foto del pie del panel (la cabeza queda a la altura del nombre) */
+  --corpo-nome: calc(384 * var(--u) * var(--marca-ajuste));
+  --miolo: calc(188 * var(--u)); /* el hueco entre las dos mitades del nombre: menor que la cabeza, las letras entran detrás de ella */
+  --nome-pe: calc(324 * var(--u)); /* del pie del panel a la línea de base de las letras (la altura del mentón) */
+  --borda: calc(40 * var(--u));
+}
+.hero__painel {
+  position: relative;
+  height: 100%;
+  border-radius: 32px;
+  overflow: clip;
+  isolation: isolate;
+  background: radial-gradient(86% 78% at 50% 40%, var(--painel-luz) 0%, var(--painel-luz) 18%, var(--painel) 100%);
+}
+
+/* la foto, el nombre y la niebla comparten la misma caja (la de la foto): pie del panel, al centro */
+.hero__foto, .hero__nome, .hero__nevoa {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--foto-w);
+  max-width: none;
+  height: var(--foto-h);
+  margin-left: calc(var(--foto-w) / -2);
+}
+.hero__foto, .hero__nevoa { bottom: calc(var(--foto-desce) * -1); }
+.hero__foto { z-index: 2; object-fit: cover; }
+.hero__nevoa {
+  z-index: 3;
+  background: var(--hero-nevoa) center / 100% 100% no-repeat;
+  filter: blur(calc(16 * var(--u)));
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+}
+.hero__nome {
+  z-index: 1;
+  color: var(--tinta);
+  font-size: var(--corpo-nome);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+.hero__metade { position: absolute; bottom: var(--nome-pe); display: block; }
+/* Las dos mitades tienen el mismo ancho de tinta: "To" y "na" salen de la fuente con pocos por ciento de diferencia,
+   y el espacio entre las letras cierra la cuenta (--marca-esp, medido en cada fuente; mitad para cada lado). Los
+   márgenes descuentan lo que a la tinta de cada mitad le sobra o le falta junto al hueco del medio. */
+.hero__metade--a { right: calc(50% + var(--miolo) / 2); letter-spacing: calc(var(--marca-esp) * 1em); margin-right: calc((var(--marca-fim-a) - var(--marca-esp)) * 1em); }
+.hero__metade--b { left: calc(50% + var(--miolo) / 2); letter-spacing: calc(var(--marca-esp) * -1em); margin-left: calc(var(--marca-ini-b) * 1em); }
+/* con interlineado 1, la caja de la línea baja --marca-desce por debajo de la línea de base: el margen lo devuelve, y
+   el pie de la mitad pasa a ser la línea de base, que es lo que mide --nome-pe */
+.hero__letras { display: block; line-height: 1; margin-bottom: calc(var(--marca-desce) * -1em); }
+
+/* los textos */
+.hero__h1 {
+  position: absolute;
+  z-index: 4;
+  left: var(--borda);
+  top: calc(118 * var(--u));
+  width: max(250px, calc(330 * var(--u)));
+  font-size: max(19px, calc(27 * var(--u)));
+  line-height: 1.16;
+  font-weight: 420;
+  letter-spacing: -0.03em;
+}
+.hero__pe {
+  position: absolute;
+  z-index: 4;
+  left: var(--borda);
+  bottom: var(--borda);
+  /* nunca pasa del hombro de ella: la mitad del panel menos el medio ancho de los hombros */
+  width: min(max(300px, calc(348 * var(--u))), calc(50% - 338 * var(--u) - var(--borda) - 12px));
+}
+.hero__p { font-size: max(15px, calc(17 * var(--u))); line-height: 1.5; letter-spacing: -0.01em; color: rgb(var(--tinta-rgb) / 0.68); }
+.hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: max(18px, calc(24 * var(--u))); }
+.hero__link { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
+.hero__prova { margin-top: 16px; color: rgb(var(--tinta-rgb) / 0.6); text-wrap: balance; }
+.hero__prova strong { font-weight: 600; color: var(--tinta); }
+.hero__prova span { white-space: nowrap; }
+
+/* la tarjeta posada en el hombro: el mismo vidrio esmerilado, lechoso y neutro, desenfocando lo que pasa por detrás
+   (el hombro de ella, el panel). La letra es la tinta, como en todo vidrio del sitio; un hilo de luz por dentro hace
+   el borde. */
+.hero__card {
+  position: absolute;
+  z-index: 4;
+  right: var(--borda);
+  bottom: var(--borda);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  width: max(336px, calc(392 * var(--u)));
+  padding: 12px 14px 12px 12px;
+  border-radius: 26px;
+  color: var(--tinta);
+  background: rgb(from var(--vidro) r g b / 0.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.6);
+  backdrop-filter: blur(26px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgb(var(--claro-rgb) / 0.6), 0 24px 60px -28px rgb(var(--tinta-rgb) / 0.4);
+  transition: transform var(--dur-m) var(--out), box-shadow var(--dur-m) var(--out);
+}
+.hero__card .etiqueta { border-color: rgb(var(--tinta-rgb) / 0.3); color: var(--tinta); }
+.hero__card .mais { background: var(--cta); color: var(--sobre-cta); }
+.hero__card-foto { display: block; width: 92px; height: 92px; border-radius: 16px; overflow: clip; background: var(--pele-2); }
+.hero__card-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transition: transform var(--dur-l) var(--out); }
+.hero__card-txt { display: grid; gap: 4px; min-width: 0; }
+.hero__card-tags { display: flex; gap: 6px; margin-bottom: 4px; }
+.hero__card-nome { font-size: 19px; line-height: 1.2; font-weight: 500; letter-spacing: -0.022em; }
+.hero__card-meta { font-size: 14px; color: rgb(var(--tinta-rgb) / 0.7); }
+:where(html:not(.is-scrolling):not(.toque)) .hero__card:hover,
+.hero__card.is-tocado { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgb(var(--claro-rgb) / 0.6), 0 34px 70px -28px rgb(var(--tinta-rgb) / 0.5); }
+:where(html:not(.is-scrolling):not(.toque)) .hero__card:hover .hero__card-foto img,
+.hero__card.is-tocado .hero__card-foto img { transform: scale(1.07); }
+.hero__card:active { transform: scale(0.985); }
+.hero__card:focus-visible { outline-offset: 4px; border-radius: 26px; }
+
+/* antes de la apertura: la foto y el nombre todavía no llegaron, solo la niebla. Sin JS (o sin movimiento) todo ya
+   está en su lugar. */
+.js .hero:not(.is-aberto) :is(.hero__foto, .hero__nome) { opacity: 0; }
+.js .hero:not(.is-aberto) .hero__nevoa { opacity: 1; }
+.js .hero:not(.is-aberto) :is([data-hero]) { opacity: 0; }
+
+/* Ventana angosta de computadora o tablet en horizontal: el bloque del pie queda solo con lo esencial, para caber
+   debajo de las letras */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .hero__link, .hero__nota { display: none; }
+}
+
+/* Celular: otra composición. El nombre queda entero, de punta a punta, justo encima de la cabeza (ella cubre el pie
+   de las letras); la frase de presentación se apoya en él; el texto y el botón viven en una franja de niebla al pie
+   del panel. La foto crece con la altura de la pantalla (60% de ella), así que todo se ajusta solo de 553 a 932 px
+   de altura. */
+@media (max-width: 899px) {
+  .hero {
+    padding: 8px 8px 12px;
+    min-height: 520px;
+    --borda: 18px;
+    --foto-h: min(calc(470 * var(--u)), 56svh);
+    --foto-desce: 0px;
+    --corpo-nome: calc(131 * var(--u) * var(--marca-ajuste));
+    --nome-pe: calc(var(--foto-h) * 0.91 - 24 * var(--u)); /* la línea de base: un poco por debajo de lo alto del cabello */
+    --p-alt: 58px; /* la altura del párrafo, que en el celular vive entre el título y el nombre */
+  }
+  .hero__painel { border-radius: 24px; }
+  .hero__nome { display: flex; justify-content: center; align-items: flex-end; padding-bottom: var(--nome-pe); }
+  .hero__metade { position: static; margin: 0; letter-spacing: 0; }
+  .hero__h1 {
+    top: auto;
+    bottom: calc(var(--nome-pe) + var(--corpo-nome) * 0.69 + 18px + var(--p-alt));
+    width: auto;
+    right: var(--borda);
+    max-width: 13.5em;
+    font-size: calc(25 * var(--u));
+  }
+  .hero__card { display: none; }
+  .hero__pe {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 66px var(--borda) var(--borda);
+    isolation: isolate;
+  }
+  /* la franja de vidrio: desenfoca lo que está detrás (el escote de ella), con la leche y la escarcha por encima */
+  .hero__pe::before, .hero__pe::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    --b: 62px;
+    --mascara: linear-gradient(to bottom, rgb(0 0 0 / 0) 0, rgb(0 0 0 / 0.03) calc(var(--b) * 0.1), rgb(0 0 0 / 0.1) calc(var(--b) * 0.2),
+      rgb(0 0 0 / 0.22) calc(var(--b) * 0.3), rgb(0 0 0 / 0.35) calc(var(--b) * 0.4), rgb(0 0 0 / 0.5) calc(var(--b) * 0.5),
+      rgb(0 0 0 / 0.65) calc(var(--b) * 0.6), rgb(0 0 0 / 0.78) calc(var(--b) * 0.7), rgb(0 0 0 / 0.9) calc(var(--b) * 0.8),
+      rgb(0 0 0 / 0.97) calc(var(--b) * 0.9), #000 var(--b));
+    -webkit-mask-image: var(--mascara);
+    mask-image: var(--mascara);
+    pointer-events: none;
+  }
+  .hero__pe::before {
+    background: rgb(from var(--vidro) r g b / calc(var(--veu) * 0.8));
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+  }
+  .hero__pe::after { background: url('/img/grao.png') 0 0 / var(--grao-tam) var(--grao-tam); opacity: var(--grao); }
+  /* el párrafo sube junto al título (la franja de vidrio del pie queda solo con el botón y la línea de prueba, y se
+     ven los hombros de ella) */
+  .hero__p {
+    position: absolute;
+    left: var(--borda);
+    right: var(--borda);
+    bottom: calc(var(--nome-pe) + var(--corpo-nome) * 0.69 + 16px);
+    max-width: 22em;
+    font-size: 15px;
+    line-height: 1.45;
+    color: rgb(var(--tinta-rgb) / 0.7);
+  }
+  .hero__acoes { margin-top: 0; gap: 10px 20px; }
+  .hero__acoes .botao { flex: 1 1 auto; justify-content: space-between; }
+  .hero__link { display: none; }
+  .hero__prova { margin-top: 12px; }
+}
+/* pantalla baja (iPhone pequeño con las barras de Safari): sale el párrafo, quedan el botón y la línea de prueba */
+@media (max-width: 899px) and (max-height: 700px) {
+  .hero { --p-alt: 0px; }
+  .hero__p { display: none; }
+}
+
+/* profundidad: --afunda (0 a 1, la página bajando) y --px / --py (-0.5 a 0.5, el cursor) */
+.hero__metade { transform: translate3d(calc(var(--px, 0) * -22 * var(--u)), calc(var(--afunda, 0) * 90 * var(--u) + var(--py, 0) * -12 * var(--u)), 0); }
+@media (max-width: 899px) { .hero__metade { transform: translate3d(0, calc(var(--afunda, 0) * 40 * var(--u)), 0); } }
+.hero__foto { transform: translate3d(calc(var(--px, 0) * 8 * var(--u)), calc(var(--py, 0) * 5 * var(--u)), 0); }
+.hero__nome { transform: translate3d(calc(var(--px, 0) * 8 * var(--u)), calc(var(--py, 0) * 5 * var(--u)), 0); }

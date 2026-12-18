@@ -1,0 +1,377 @@
+/* Base: reset, tipografía y las piezas comunes (botones, foto con niebla, grano). */
+
+/* --n: dónde empieza la niebla de una foto, en % de la altura de la tarjeta (ver .nevoa). Registrada para animarla. */
+@property --n {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: -45;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--fundo);
+}
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  overflow-x: clip;
+}
+img, video, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--pele-3); color: var(--claro); }
+
+.so-cel { display: none; }
+@media (max-width: 899px) { .so-cel { display: revert; } .so-desk { display: none !important; } }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--tinta); color: var(--claro); font-size: 14px; }
+.pular:focus { top: 16px; }
+.recorte { position: absolute; width: 0; height: 0; }
+
+/* lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* ---------- secciones ---------- */
+/* el espacio entre secciones es mitad arriba, mitad abajo: la división entre dos secciones cae siempre en el fondo liso */
+.secao { position: relative; padding: calc(var(--secao) / 2) var(--ms); }
+.miolo { width: 100%; max-width: var(--largura); margin: 0 auto; }
+
+/* ---------- tipografía ---------- */
+/* la letra de la marca: gorda, juguetona, siempre corta (el logotipo, una palabra sobre foto, un número) */
+.marca-letra {
+  font-family: var(--marca);
+  font-weight: var(--marca-peso);
+  font-style: var(--marca-estilo);
+  letter-spacing: 0;
+  font-kerning: normal;
+}
+.titulo {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: calc(60 * var(--su));
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+  color: var(--fg, var(--tinta));
+}
+.titulo .marca-letra { font-size: 0.93em; letter-spacing: -0.01em; }
+.corpo {
+  font-size: calc(18 * var(--su));
+  line-height: 1.55;
+  letter-spacing: -0.008em;
+  color: var(--fg-2, rgb(var(--tinta-rgb) / 0.66));
+  text-wrap: pretty;
+}
+.pequeno { font-size: 14px; line-height: 1.4; letter-spacing: -0.003em; }
+@media (max-width: 899px) {
+  .titulo { font-size: 38px; line-height: 1.06; }
+  .corpo { font-size: 16px; }
+}
+
+/* ---------- botones ---------- */
+/* píldora llena con la flecha en un círculo: la flecha sale por la diagonal y entra otra; la píldora cede en el clic */
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 8px 0 24px;
+  border-radius: 999px;
+  background: var(--cta);
+  color: var(--sobre-cta);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform var(--dur-s) var(--out), background-color var(--dur-s) var(--out), box-shadow var(--dur-s) var(--out);
+}
+.botao__seta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sobre-cta);
+  color: var(--cta);
+  overflow: clip;
+  flex: none;
+  transition: transform var(--dur-s) var(--out);
+}
+.botao__seta svg { grid-area: 1 / 1; width: 14px; height: 14px; transition: transform 0.5s var(--out); }
+.botao__seta svg:nth-child(2) { transform: translate(-180%, 180%); }
+.botao--sem-seta { padding: 0 24px; }
+.botao--claro {
+  background: var(--claro);
+  color: var(--tinta);
+  box-shadow: 0 1px 2px rgb(var(--tinta-rgb) / 0.06), 0 10px 28px -8px rgb(var(--tinta-rgb) / 0.16);
+}
+.botao--claro .botao__seta { background: var(--tinta); color: var(--claro); }
+.botao--p { height: 44px; padding: 0 6px 0 18px; font-size: 14px; gap: 10px; }
+.botao--p .botao__seta { width: 32px; height: 32px; }
+.botao--p.botao--sem-seta { padding: 0 18px; }
+:where(html:not(.is-scrolling):not(.toque)) .botao:hover .botao__seta,
+.botao:focus-visible .botao__seta,
+.botao.is-tocado .botao__seta { transform: scale(1.08); }
+:where(html:not(.is-scrolling):not(.toque)) .botao:hover .botao__seta svg:nth-child(1),
+.botao:focus-visible .botao__seta svg:nth-child(1),
+.botao.is-tocado .botao__seta svg:nth-child(1) { transform: translate(180%, -180%); }
+:where(html:not(.is-scrolling):not(.toque)) .botao:hover .botao__seta svg:nth-child(2),
+.botao:focus-visible .botao__seta svg:nth-child(2),
+.botao.is-tocado .botao__seta svg:nth-child(2) { transform: translate(0, 0); }
+:where(html:not(.is-scrolling):not(.toque)) .botao--claro:hover,
+.botao--claro.is-tocado { box-shadow: 0 1px 2px rgb(var(--tinta-rgb) / 0.08), 0 16px 36px -10px rgb(var(--tinta-rgb) / 0.26); }
+.botao:active { transform: scale(0.97); }
+.botao:focus-visible { outline-offset: 4px; border-radius: 999px; }
+
+/* botón redondo de "+": gira un cuarto de vuelta y cambia de color */
+.mais {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--claro);
+  color: var(--tinta);
+  flex: none;
+  transition: transform var(--dur-s) var(--out), background-color var(--dur-s) var(--out), color var(--dur-s) var(--out);
+}
+.mais svg { width: 14px; height: 14px; transition: transform 0.5s var(--out); }
+:where(html:not(.is-scrolling):not(.toque)) :is(.mais:hover, a:hover > .mais, button:hover > .mais),
+:is(.mais:focus-visible, a:focus-visible > .mais, button:focus-visible > .mais),
+:is(.mais.is-tocado, .is-tocado > .mais) { background: var(--tinta); color: var(--claro); }
+:where(html:not(.is-scrolling):not(.toque)) :is(.mais:hover, a:hover > .mais, button:hover > .mais) svg,
+:is(.mais:focus-visible, a:focus-visible > .mais, button:focus-visible > .mais) svg,
+:is(.mais.is-tocado, .is-tocado > .mais) svg { transform: rotate(90deg); }
+.mais:active, a:active > .mais, button:active > .mais { transform: scale(0.92); }
+
+/* enlace de texto: la línea de abajo se va hacia la derecha y vuelve dibujada desde la izquierda */
+.fio-link {
+  --fio-y: 100%;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 var(--fio-y) / 100% 1.5px no-repeat;
+}
+:where(html:not(.is-scrolling):not(.toque)) .fio-link:hover,
+.fio-link.is-tocado { animation: fio 0.9s var(--io); }
+/* en el toque, la caja del enlace crece a 44 px de alto sin cambiar el dibujo (la línea sigue pegada al texto) */
+.toque .fio-link { --fio-y: calc(100% - 10px); padding: 10px 0 13px; margin: -10px 0; }
+@keyframes fio {
+  0% { background-size: 100% 1.5px; background-position: 100% var(--fio-y); }
+  45% { background-size: 0% 1.5px; background-position: 100% var(--fio-y); }
+  46% { background-size: 0% 1.5px; background-position: 0 var(--fio-y); }
+  100% { background-size: 100% 1.5px; background-position: 0 var(--fio-y); }
+}
+
+/* etiqueta en píldora, solo contorno */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--claro-rgb) / 0.7);
+  color: var(--claro);
+  font-size: 13px;
+  letter-spacing: -0.003em;
+  white-space: nowrap;
+}
+/* directo sobre una foto, la etiqueta es una plaquita del mismo vidrio */
+.cartao > .etiqueta {
+  border-color: transparent;
+  background: rgb(from var(--vidro) r g b / 0.56);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  color: var(--tinta);
+}
+
+/* ---------- grano ---------- */
+/* la escarcha: el mosaico de grano claro que va encima de todo desenfoque y de todo bloque de color. Es blanco con el
+   ruido en el alfa, en mezcla normal: solo aclara, punto por punto, como la cara mate de un vidrio. Nunca en overlay
+   ni en multiply: un punto oscuro encima de la piel parece suciedad. --grao es la fuerza. */
+.grao::after, .com-grao::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/img/grao.png') 0 0 / var(--grao-tam) var(--grao-tam);
+  opacity: var(--grao);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ---------- foto con niebla ---------- */
+/* Toda foto del sitio tiene encima una copia pequeña y muy desenfocada (la niebla), en una franja que se mueve en
+   vertical. La foto llega cubierta por ella y la niebla escurre hacia abajo: la imagen "sale a la luz". En las
+   tarjetas con texto encima de la foto, la niebla se detiene al pie (--pe) y se vuelve el vidrio en el que vive el
+   texto. La franja se mueve solo con transform: su borde de arriba queda en --n (% de la altura de la tarjeta) y la
+   copia desenfocada descuenta lo mismo, así que nunca se sale de registro con la foto nítida. */
+.foto {
+  position: relative;
+  display: block;
+  overflow: clip;
+  border-radius: var(--raio);
+  background: var(--pele-1);
+  container-type: size;
+  isolation: isolate;
+  --n: -45; /* cubierta */
+  --pe: 106; /* descubierta: la niebla entera por debajo de la tarjeta */
+  --b: var(--nevoa-borda, 30cqh); /* la franja en que la niebla se deshace en la foto */
+  transition: --n var(--dur-l) var(--out);
+}
+.foto.em-foco, html:not(.js) .foto, html.reduzido .foto { --n: var(--pe); }
+/* tarjeta con texto: la niebla se detiene al pie y se vuelve el vidrio donde vive el texto. --pe es donde empieza el
+   vidrio (% de la altura de la tarjeta) y --nevoa-borda, la franja en que se deshace en la foto; motion/vidro.js
+   mide el texto y ajusta los dos. */
+.foto--pe { --pe: 52; --nevoa-borda: 160px; }
+.foto--legenda { --pe: 54; --nevoa-borda: 80px; }
+@media (max-width: 899px) {
+  .foto--pe { --pe: 44; --nevoa-borda: 96px; }
+  .foto--legenda { --pe: 40; --nevoa-borda: 54px; }
+}
+.foto > img:first-of-type, .foto__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--foco, 50% 50%);
+}
+.nevoa {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 200cqh;
+  transform: translate3d(0, calc(var(--n) * 1cqh), 0);
+  /* la niebla no tiene borde: se deshace en la foto a lo largo de una franja larga (--b), en una curva en S, para que
+     el paso de lo nítido a lo desenfocado no tenga dónde empezar */
+  --mascara: linear-gradient(to bottom, rgb(0 0 0 / 0) 0, rgb(0 0 0 / 0.03) calc(var(--b) * 0.1), rgb(0 0 0 / 0.1) calc(var(--b) * 0.2),
+    rgb(0 0 0 / 0.22) calc(var(--b) * 0.3), rgb(0 0 0 / 0.35) calc(var(--b) * 0.4), rgb(0 0 0 / 0.5) calc(var(--b) * 0.5),
+    rgb(0 0 0 / 0.65) calc(var(--b) * 0.6), rgb(0 0 0 / 0.78) calc(var(--b) * 0.7), rgb(0 0 0 / 0.9) calc(var(--b) * 0.8),
+    rgb(0 0 0 / 0.97) calc(var(--b) * 0.9), #000 var(--b));
+  -webkit-mask-image: var(--mascara);
+  mask-image: var(--mascara);
+  pointer-events: none;
+  z-index: 1;
+}
+.nevoa > img {
+  position: absolute;
+  left: -6%;
+  top: -6cqh;
+  width: 112%;
+  max-width: none;
+  height: 112cqh;
+  object-fit: cover;
+  object-position: var(--foco, 50% 50%);
+  transform: translate3d(0, calc(var(--n) * -1cqh), 0);
+}
+.nevoa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/img/grao.png') 0 0 / var(--grao-tam) var(--grao-tam);
+  opacity: var(--grao);
+}
+/* sobre la foto: lo que queda directo en la imagen es blanco; lo que vive en el vidrio (el bloque marcado con
+   data-vidro y lo que viene después de él) lleva la tinta */
+.foto__sobre { position: absolute; inset: 0; z-index: 2; color: var(--claro); }
+[data-vidro], [data-vidro] ~ * { color: var(--tinta); }
+
+/* ---------- entradas por hito ---------- */
+/* bloques de texto: suben un poco saliendo del desenfoque; solo se esconden con el JS funcionando (clase .js) */
+.js [data-entra] { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(10px); }
+.js [data-entra].entrou { opacity: 1; transform: none; filter: none; transition: opacity 0.9s var(--out), transform 1.1s var(--out), filter 0.9s var(--out); transition-delay: var(--atraso, 0s); }
+html.reduzido [data-entra] { opacity: 1 !important; transform: none !important; filter: none !important; }
+
+/* títulos y frases que entran palabra por palabra, saliendo del desenfoque (el JS parte el texto en .pl) */
+.pl { display: inline-block; }
+.js [data-palavras] .pl { opacity: 0; filter: blur(12px); transform: translate3d(0, 0.22em, 0); }
+.js [data-palavras].entrou .pl {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: opacity 0.7s var(--out), filter 0.9s var(--out), transform 1s var(--out);
+  transition-delay: calc(var(--atraso, 0s) + var(--i, 0) * 0.045s);
+}
+html.reduzido [data-palavras] .pl { opacity: 1 !important; filter: none !important; transform: none !important; }
+
+/* encabezado de sección: título a la izquierda, texto de apoyo a la derecha, alineado por el pie */
+.cab {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 32px;
+  align-items: end;
+  margin-bottom: calc(48 * var(--su));
+}
+.cab .corpo { max-width: 38ch; justify-self: end; }
+@media (max-width: 899px) {
+  .cab { grid-template-columns: 1fr; gap: 14px; margin-bottom: 30px; }
+  .cab .corpo { justify-self: start; }
+}
+
+/* ---------- texto sobre la niebla ---------- */
+/* El vidrio: la niebla de las tarjetas con texto es un vidrio esmerilado, lechoso y neutro. Encima del desenfoque va
+   la leche (--vidro), que también llega de a poco: nada en lo alto del vidrio, --veu donde empieza el texto y un poco
+   más al pie. Encima de ella, la escarcha. Nada de velo oscuro ni de color: el vidrio solo aclara, y la letra que
+   vive en él es la tinta. */
+.foto {
+  --leite: linear-gradient(to bottom,
+    rgb(from var(--vidro) r g b / 0) 0,
+    rgb(from var(--vidro) r g b / calc(var(--veu) * 0.12)) calc(var(--b) * 0.3),
+    rgb(from var(--vidro) r g b / calc(var(--veu) * 0.5)) calc(var(--b) * 0.62),
+    rgb(from var(--vidro) r g b / calc(var(--veu) * 0.86)) calc(var(--b) * 0.9),
+    rgb(from var(--vidro) r g b / var(--veu)) calc(var(--b) * 1.15),
+    rgb(from var(--vidro) r g b / calc(var(--veu) + 0.1)) calc(var(--b) + 50cqh));
+}
+.foto--pe .nevoa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--leite);
+}
+.foto--pe .nevoa::after { z-index: 2; }
+.cartao { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: calc(20 * var(--su)); }
+.cartao__pe { display: grid; gap: 6px; width: 100%; }
+.cartao__nome { font-size: calc(23 * var(--su)); line-height: 1.15; font-weight: 500; letter-spacing: -0.026em; }
+.cartao__papel { font-size: 14px; margin-top: -2px; color: rgb(var(--tinta-rgb) / 0.68); }
+.cartao__desc { font-size: 15px; line-height: 1.45; letter-spacing: -0.005em; max-width: 36ch; }
+.cartao__linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.cartao__dados { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.cartao__dados li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cartao__dados svg { width: 16px; height: 16px; flex: none; }
+.cartao__botao { flex: none; }
+/* con el cursor encima, la niebla sube un poco */
+:where(html:not(.is-scrolling):not(.toque)) .foto--pe.em-foco:hover { --n: calc(var(--pe) - 6); transition-duration: 0.8s; }
+
+/* una palabra de la marca sobre la foto, con una línea de texto */
+.palavra { display: flex; flex-direction: column; justify-content: flex-end; padding: calc(22 * var(--su)); }
+.palavra__nome { font-size: calc(92 * var(--su)); line-height: 0.92; margin-bottom: 40px; }
+.palavra--p .palavra__nome { font-size: calc(58 * var(--su)); margin-bottom: 40px; }
+.palavra__txt { font-size: 15px; line-height: 1.45; max-width: 31ch; }
+@media (max-width: 899px) {
+  .cartao { padding: 18px; }
+  .cartao__nome { font-size: 22px; }
+  .palavra { padding: 18px; }
+  .palavra__nome { font-size: 68px; }
+  .palavra--p .palavra__nome { font-size: 52px; }
+}

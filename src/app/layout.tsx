@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Montserrat, Yellowtail } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/config";
 import { SCRIPT_TEMA } from "@/components/BotonTema";
@@ -15,6 +15,10 @@ const montserrat = Montserrat({
   weight: ["300", "400", "500", "600"],
   variable: "--font-montserrat",
 });
+
+/* Las dos letras del rediseño: el nombre en mayúsculas romanas (como el logo) y la cursiva de pincel de su Instagram */
+const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-cinzel" });
+const yellowtail = Yellowtail({ subsets: ["latin"], weight: "400", variable: "--font-yellowtail" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -37,7 +41,7 @@ export const viewport: Viewport = { themeColor: "#0b0a0c" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR" className={`${cormorant.variable} ${montserrat.variable}`} suppressHydrationWarning>
+    <html lang="es-AR" className={`${cormorant.variable} ${montserrat.variable} ${cinzel.variable} ${yellowtail.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>

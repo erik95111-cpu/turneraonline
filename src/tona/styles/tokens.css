@@ -1,0 +1,127 @@
+/* Tokens de Tona. Los colores son roles (fondo, panel, tinta, piel, bloque...), nunca el nombre del color: ?tema=
+   cambia la paleta entera. La letra del logotipo también es un rol (--marca), con sus métricas justo debajo.
+   Dos unidades de diseño:
+   --u   la escala de escena (hero y cierre): 1 px de un cuadro de 1440 × 900, sigue a la pantalla en los dos ejes;
+   --su  la escala de sitio (secciones comunes): 1 px de verdad a partir de 1280 de ancho, solo se encoge por debajo. */
+
+:root {
+  /* paleta MC Healthy Skin (la de su Instagram): crema, café y dorado. Los roles son los de la plantilla. */
+  --fundo: #f7f1e8;
+  --painel: #ecdfcd; /* el panel del hero, en los bordes */
+  --painel-luz: #fbf7f1; /* y en el medio, donde pega la luz */
+  --superficie: #f1e7da; /* tarjetas de texto, listas */
+  --tinta: #3a2a1e;
+  --tinta-rgb: 58 42 30;
+  --claro: #ffffff; /* letra sobre foto y sobre bloque */
+  --claro-rgb: 255 255 255;
+  --pele-1: #eadbc6;
+  --pele-2: #d6b892;
+  --pele-3: #b48a5c;
+  --pele-3-rgb: 180 138 92;
+  --pele-4: #8a6440;
+  --pele-5: #4a3322;
+  --oro: #a9803f; /* el dorado del logo, para los acentos */
+  --bloco: #8b6748; /* el bloque de color del cierre y las tarjetas de color */
+  --bloco-rgb: 139 103 72;
+  --cta: #3a2a1e;
+  --sobre-cta: #ffffff;
+  /* el vidrio esmerilado (la niebla detenida al pie de las fotos): lechoso y neutro, nunca teñido ni oscuro */
+  --vidro: #ffffff;
+  --veu: 0.46;
+  --grao: 0.42;
+  --grao-bloco: 0.07;
+  --grao-tam: 96px; /* el mosaico tiene 192 puntos: dos por píxel de CSS */
+
+  --u: min(calc(100vw / 1440), calc(100svh / 900), 1.5px);
+  --su: min(1px, calc(100vw / 1280));
+  --ms: max(24px, calc(40 * var(--su))); /* margen lateral de las secciones */
+  --largura: 1200px; /* ancho del contenido */
+  --raio: calc(28 * var(--su)); /* esquinas de las tarjetas y de las fotos */
+  --vao: calc(16 * var(--su)); /* separación entre tarjetas */
+  --secao: calc(140 * var(--su)); /* espacio entre secciones */
+
+  /* letras: la de la marca (palabras cortas, sobre foto, el remate de los títulos) es una cursiva de pincel, como en
+     su Instagram; el nombre gigante va en mayúsculas romanas, como el logo; títulos en serif y el resto en sans */
+  --marca: var(--font-yellowtail), 'Brush Script MT', cursive;
+  --marca-peso: 400;
+  --marca-estilo: normal;
+  --marca-ajuste: 1;
+  --nome-letra: var(--font-cinzel), 'Trajan Pro', Georgia, serif;
+  --serif: var(--font-cormorant), Georgia, serif;
+  /* métricas de la letra del nombre (no se usan con el nombre entero: quedan para el corte en dos mitades) */
+  --marca-desce: 0.2;
+  --marca-esp: 0;
+  --marca-fim-a: 0;
+  --marca-ini-b: 0;
+  --sans: var(--font-montserrat), 'Helvetica Neue', Arial, sans-serif;
+
+  /* curvas y tiempos de la casa (los mismos del motion, en CSS) */
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --io: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-s: 0.32s;
+  --dur-m: 0.7s;
+  --dur-l: 1.2s;
+}
+
+html[data-tema='rosa'] {
+  --fundo: #fcf9f8;
+  --painel: #f3e7e4;
+  --painel-luz: #fefcfb;
+  --superficie: #f6edea;
+  --tinta: #2a1719;
+  --tinta-rgb: 42 23 25;
+  --pele-1: #f1d9d5;
+  --pele-2: #e0b0aa;
+  --pele-3: #c4847f;
+  --pele-3-rgb: 196 132 127;
+  --pele-4: #9b5b5a;
+  --pele-5: #452224;
+  --bloco: #a86463;
+  --bloco-rgb: 168 100 99;
+  --cta: #2a1719;
+}
+html[data-tema='oliva'] {
+  --fundo: #fafaf6;
+  --painel: #e9ebe1;
+  --painel-luz: #fcfcf9;
+  --superficie: #eff0e8;
+  --tinta: #1b1f17;
+  --tinta-rgb: 27 31 23;
+  --pele-1: #dde2d0;
+  --pele-2: #b9c2a2;
+  --pele-3: #8b9870;
+  --pele-3-rgb: 139 152 112;
+  --pele-4: #5f6c48;
+  --pele-5: #262d1c;
+  --bloco: #66734c;
+  --bloco-rgb: 102 115 76;
+  --cta: #1b1f17;
+}
+html[data-tema='noite'] {
+  --fundo: #fafaf9;
+  --painel: #ecebe8;
+  --painel-luz: #fdfdfc;
+  --superficie: #f1f0ed;
+  --tinta: #161514;
+  --tinta-rgb: 22 21 20;
+  --pele-1: #e3e0db;
+  --pele-2: #bdb7ae;
+  --pele-3: #8b847a;
+  --pele-3-rgb: 139 132 122;
+  --pele-4: #4d4842;
+  --pele-5: #1b1917;
+  --bloco: #23211f;
+  --bloco-rgb: 35 33 31;
+  --cta: #161514;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --u: calc(100vw / 390);
+    --su: min(1px, calc(100vw / 390));
+    --ms: 20px;
+    --raio: 22px;
+    --vao: 12px;
+    --secao: 88px;
+  }
+}
